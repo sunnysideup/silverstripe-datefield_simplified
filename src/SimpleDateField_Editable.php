@@ -81,18 +81,18 @@ class SimpleDateField_Editable extends EditableFormField
         }
         if ($this->getSetting('OnlyPastDates')) {
             $field->setConfig("max", "today");
-            Config::modify()->update(SimpleDateField::class, "placeholder_value", '31 jan 1974');
+            Config::modify()->set(SimpleDateField::class, "placeholder_value", '31 jan 1974');
         } elseif ($this->getSetting('OnlyFutureDates')) {
             $field->setConfig("min", "today");
-            Config::modify()->update(SimpleDateField::class, "placeholder_value", '31 jan 2023');
+            Config::modify()->set(SimpleDateField::class, "placeholder_value", '31 jan 2023');
         }
         if ($this->getSetting('MonthBeforeDay')) {
             $field->setConfig("dateformat", 'l F j Y');
-            Config::modify()->update(SimpleDateField::class, "default_fancy_date_format", 'l F j Y');
-            Config::modify()->update(SimpleDateField::class, "month_before_day", true);
+            Config::modify()->set(SimpleDateField::class, "default_fancy_date_format", 'l F j Y');
+            Config::modify()->set(SimpleDateField::class, "month_before_day", true);
         } else {
-            Config::modify()->update(SimpleDateField::class, "default_fancy_date_format", 'l j F Y');
-            Config::modify()->update(SimpleDateField::class, "month_before_day", false);
+            Config::modify()->set(SimpleDateField::class, "default_fancy_date_format", 'l j F Y');
+            Config::modify()->set(SimpleDateField::class, "month_before_day", false);
         }
         if ($this->getSetting('ExplanationForEnteringDates')) {
             $field->setDescription($this->getSetting('ExplanationForEnteringDates'));

@@ -39,10 +39,13 @@ class SimpleDateFieldController extends Controller
     public function ajaxvalidation($request)
     {
         $rawInput = '';
-        if (isset($_GET["value"])) {
-            $rawInput = ($_GET["value"]);
+        $value = $request->getVar('value');
+        if (is_string($value)) {
+            $rawInput = $value;
         }
         $obj = Injector::inst()->get(SimpleDateField::class, $asSingleton = true, array("temp", "temp"));
+        $this->getResponse()->addHeader('Content-Type', 'application/json; charset=utf-8');
+        $this->getResponse()->addHeader('X-Content-Type-Options', 'nosniff');
         return $obj->ConverToFancyDate($rawInput);
     }
 }
