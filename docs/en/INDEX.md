@@ -27,3 +27,8 @@ Installation Instructions
 (or similar) as necessary.
 In the _config/ folder of this module
 you can usually find some examples of config options (if any).
+
+## Outstanding issues (Silverstripe 6 review)
+- src/SimpleDateField_Editable.php: `Icon()` path `userforms/images/editabledatefield.png` is probably missing in userforms 7 (use `private static $icon`); minor.
+- src/SimpleDateField_Editable.php: `getFieldConfiguration()` is likely not part of the userforms 7 API (settings should move to `getCMSFields()`), so extra date settings may not appear in the CMS; minor.
+- tests/DatefieldSimplifiedTest.php: not reviewed or run; minor.

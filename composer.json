@@ -23,7 +23,7 @@
     }
   ],
   "require": {
-    "silverstripe/framework": "^6.0",
+    "silverstripe/framework": "^6.3.10",
     "silverstripe/userforms": "^7.0"
   },
   "extra": {
