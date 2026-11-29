@@ -23,7 +23,8 @@
     }
   ],
   "require": {
-    "silverstripe/recipe-cms": "^6.0"
+    "silverstripe/framework": "^6.0",
+    "silverstripe/userforms": "^7.0"
   },
   "extra": {
     "expose": [
