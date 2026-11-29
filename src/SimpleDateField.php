@@ -8,13 +8,6 @@ use SilverStripe\Core\Config\Config;
 use Sunnysideup\DatefieldSimplified\SimpleDateFieldController;
 use SilverStripe\Core\Convert;
 use SilverStripe\Forms\DateField;
-use SilverStripe\Core\Injector\Injector;
-use Sunnysideup\DatefieldSimplified\SimpleDateField;
-use SilverStripe\Control\Controller;
-use SilverStripe\Forms\CheckboxField;
-use SilverStripe\Forms\TextField;
-use SilverStripe\Forms\FieldGroup;
-use SilverStripe\Forms\FieldList;
 
 /**
  * @author nicolaas [at] sunnysideup.co.nz
@@ -50,14 +43,14 @@ class SimpleDateField extends DateField
      */
     private static $placeholder_value = '9 nov 1989';
 
-    public function __construct($name, $title = null, $value = null, $form = null, $config = array())
+    public function __construct($name, $title = null, $value = null, $form = null, $config = [])
     {
         parent::__construct($name, $title, $value, $form);
         $this->setConfig("dmyfields", false);
         $this->setConfig("showcalendar", false);
     }
 
-    public function Field($options = array())
+    public function Field($options = [])
     {
         //GENERAL
         Requirements::javascript('silverstripe/admin: thirdparty/jquery/jquery.js');
@@ -107,9 +100,7 @@ class SimpleDateField extends DateField
     public function ConvertToTSorERROR($rawInput)
     {
         $settings = $this->getConfig();
-        if (!isset($settings['dateformat'])) {
-            $settings['dateformat'] = $this->Config()->get("default_fancy_date_format");
-        }
+        $settings['dateformat'] ??= $this->Config()->get("default_fancy_date_format");
         $tsOrError = null;
         if ($this->Config()->get("month_before_day")) {
             $cleanedInput = str_replace("-", "/", $rawInput);
@@ -159,15 +150,15 @@ class SimpleDateField extends DateField
         $settings = $this->getConfig();
         $tsOrError = $this->ConvertToTSorERROR($rawInput);
         if (is_numeric($tsOrError) && intval($tsOrError)) {
-            $array = array(
+            $array = [
                 "value" => date($this->Config()->get("default_fancy_date_format"), $tsOrError),
                 "success" => 1
-            );
+            ];
         } else {
-            $array = array(
+            $array = [
                 "value" =>  $tsOrError,
                 "success" => 0
-            );
+            ];
         }
         return Convert::raw2json($array);
     }

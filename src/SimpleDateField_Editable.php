@@ -4,36 +4,24 @@
 namespace Sunnysideup\DatefieldSimplified;
 
 use SilverStripe\UserForms\Model\EditableFormField;
-use SilverStripe\View\Requirements;
-use SilverStripe\Control\Director;
 use SilverStripe\Core\Config\Config;
-use Sunnysideup\DatefieldSimplified\SimpleDateFieldController;
-use SilverStripe\Core\Convert;
-use SilverStripe\Forms\DateField;
-use SilverStripe\Core\Injector\Injector;
 use Sunnysideup\DatefieldSimplified\SimpleDateField;
-use SilverStripe\Control\Controller;
 use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\TextField;
 use SilverStripe\Forms\FieldGroup;
 use SilverStripe\Forms\FieldList;
-use SilverStripe\Control\Email\Email;
-use SilverStripe\Forms\DropdownField;
-use SilverStripe\Forms\LiteralField;
-use SilverStripe\Forms\NumericField;
-use SilverStripe\Forms\TextareaField;
 
 class SimpleDateField_Editable extends EditableFormField
 {
     private static $table_name = 'SimpleDateField_Editable';
 
-    private static $db = array(
+    private static $db = [
         "ShowCalendar" => "Boolean",
         "OnlyPastDates" => "Boolean",
         "OnlyFutureDates" => "Boolean",
         "MonthBeforeDay" => "Boolean",
         "ExplanationForEnteringDates" => "Varchar(120)"
-    );
+    ];
 
     private static $singular_name = 'Simple Date Field';
 
@@ -54,28 +42,19 @@ class SimpleDateField_Editable extends EditableFormField
         $fields = parent::getFieldConfiguration();
         // eventually replace hard-coded "Fields"?
         $baseName = "Fields[$this->ID]";
-        $ShowCalendar = ($this->getSetting('ShowCalendar')) ? $this->getSetting('ShowCalendar') : '0';
-        $OnlyPastDates = ($this->getSetting('OnlyPastDates')) ? $this->getSetting('OnlyPastDates') : '0';
-        $OnlyFutureDates = ($this->getSetting('OnlyFutureDates')) ? $this->getSetting('OnlyFutureDates') : '0';
-        $MonthBeforeDay = ($this->getSetting('MonthBeforeDay')) ? $this->getSetting('MonthBeforeDay') : '0';
-        $ExplanationForEnteringDates = ($this->getSetting('ExplanationForEnteringDates')) ? $this->getSetting('ExplanationForEnteringDates') : '';
-        $extraFields = new FieldList(
-            new FieldGroup(
-                _t('SimpleDateField_Editable.DATESETTINGS', 'Date Settings'),
-                new CheckboxField($baseName . "[CustomSettings][ShowCalendar]", "Show Calendar", $ShowCalendar),
-                new CheckboxField($baseName . "[CustomSettings][OnlyPastDates]", "Only Past Dates?", $OnlyPastDates),
-                new CheckboxField($baseName . "[CustomSettings][OnlyFutureDates]", "Only Future Dates?", $OnlyFutureDates),
-                new CheckboxField($baseName . "[CustomSettings][MonthBeforeDay]", "Month before day (e.g. Jan 11 2011)?", $MonthBeforeDay),
-                new TextField($baseName . "[CustomSettings][ExplanationForEnteringDates]", "Explanation for entering dates", $ExplanationForEnteringDates)
-            )
-        );
+        $ShowCalendar = $this->getSetting('ShowCalendar') ?: '0';
+        $OnlyPastDates = $this->getSetting('OnlyPastDates') ?: '0';
+        $OnlyFutureDates = $this->getSetting('OnlyFutureDates') ?: '0';
+        $MonthBeforeDay = $this->getSetting('MonthBeforeDay') ?: '0';
+        $ExplanationForEnteringDates = $this->getSetting('ExplanationForEnteringDates') ?: '';
+        $extraFields = FieldList::create(FieldGroup::create(_t('SimpleDateField_Editable.DATESETTINGS', 'Date Settings'), CheckboxField::create($baseName . "[CustomSettings][ShowCalendar]", "Show Calendar", $ShowCalendar), CheckboxField::create($baseName . "[CustomSettings][OnlyPastDates]", "Only Past Dates?", $OnlyPastDates), CheckboxField::create($baseName . "[CustomSettings][OnlyFutureDates]", "Only Future Dates?", $OnlyFutureDates), CheckboxField::create($baseName . "[CustomSettings][MonthBeforeDay]", "Month before day (e.g. Jan 11 2011)?", $MonthBeforeDay), TextField::create($baseName . "[CustomSettings][ExplanationForEnteringDates]", "Explanation for entering dates", $ExplanationForEnteringDates)));
         $fields->merge($extraFields);
         return $fields;
     }
 
     public function getFormField()
     {
-        $field = new SimpleDateField($this->Name, $this->Title);
+        $field = SimpleDateField::create($this->Name, $this->Title);
         if ($this->getSetting('ShowCalendar')) {
             $field->setConfig("showcalendar", true);
         }
